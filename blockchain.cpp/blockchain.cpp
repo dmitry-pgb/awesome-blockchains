@@ -14,8 +14,7 @@ string calc_sha256(const string str) {
     SHA256_Update(&sha256, str.c_str(), str.size());
     SHA256_Final(hash, &sha256);
     stringstream ss;
-    for(int i = 0; i < SHA256_DIGEST_LENGTH; i++)
-    {
+    for(int i = 0; i < SHA256_DIGEST_LENGTH; i++) {
         ss << hex << setw(2) << setfill('0') << (int)hash[i];
     }
     return ss.str();
@@ -49,16 +48,17 @@ public:
                this->timestamp +
                this->data +
                this->previous_hash;
-    return calc_sha256(sha);
-
+        sha = calc_sha256(sha);
+        return sha;
     }
 
     string sstr() {
         stringstream ss;
-        ss<< "Block<\n  index: "<< this->index<<",\n  timestamp: "<<this->timestamp<<",\n  data: "<<this->data<<",\n  previous_hash: "<<this->previous_hash<<",\n  hash: "<<this->hash<<endl;
+        ss<< "Block<\n  index: "<< this->index<<",\n  timestamp: "<<
+            this->timestamp<<",\n  data: "<<this->data<<",\n  previous_hash: "<<
+            this->previous_hash<<",\n  hash: "<<this->hash<<endl;
         return ss.str();
     }
-
 };
 
 Block first(string data="Genesis") {
@@ -68,8 +68,6 @@ Block first(string data="Genesis") {
 Block next(Block previous, string data="Transaction Data...") {
     return Block(previous.index+1, data, previous.hash);
 }
-
-
 
 int main() {
     Block b0 = first();
